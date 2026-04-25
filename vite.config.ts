@@ -26,7 +26,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use "${path.join(libSrcPath, 'styles/vue-lib-exo-corrected.scss').split(path.sep).join('/')}" as *;`,
+        additionalData: `@use "${path.join(libSrcPath, 'styles/sfc-scss-prelude.scss').split(path.sep).join('/')}" as *;`,
       },
     },
   },

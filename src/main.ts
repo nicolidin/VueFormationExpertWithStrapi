@@ -4,6 +4,7 @@ import { createApp } from 'vue'
 
 console.log("MODE: ", import.meta.env.MODE)
 import '@vueLibExo/style.css'
+import '@vueLibExo/styles/vue-lib-exo-corrected.scss'
 
 import App from './App.vue'
 import { createLidinAppKit } from '@vueLibExo/lidinAppKitConfig/createLidinAppKit.ts'

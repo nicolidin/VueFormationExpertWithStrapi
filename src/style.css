@@ -1,2 +1,3 @@
-/* Styles des composants : import Vuetify + kit via main.ts → @vueLibExo/style.css
-   Variables SCSS : vite.config.ts → additionalData (vue-lib-exo-corrected.scss du submodule) */
+/* Vuetify CSS : main.ts → @vueLibExo/style.css
+   SCSS global (Vuetify settings + typo document) : main.ts → vue-lib-exo-corrected.scss
+   Préfixe par SFC : vite.config.ts → sfc-scss-prelude.scss (mixins spacing/breakpoints) */
