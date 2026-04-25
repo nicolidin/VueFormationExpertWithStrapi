@@ -19,7 +19,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { Layout, NoteEditor } from 'vue-lib-exo-corrected';
+import Layout from '@vueLibExo/components/Organisms/Layout/Layout.vue'
+import NoteEditor from '@vueLibExo/components/Molecules/NoteEditor/NoteEditor.vue'
 import { fetchNoteApi, updateNoteApi } from '@/api/strapi/notes';
 import { fetchTagsApi } from '@/api/strapi/tags';
 import { useNotesStore } from '@/stores/notes';
@@ -29,11 +30,15 @@ import type { TagType } from '@/types/Domain/TagType';
 
 const route = useRoute();
 const router = useRouter();
-const noteId = route.params.id
+const noteId = computed(() => {
+  const raw = route.params.id;
+  const id = Array.isArray(raw) ? raw[0] : raw;
+  return typeof id === 'string' ? id : String(id ?? '');
+});
 const notesStore = useNotesStore();
 
 async function loadNote(): Promise<NoteType | null> {
-  const id = noteId;
+  const id = noteId.value;
   if (notesStore.tags.length === 0) {
     const tags = await fetchTagsApi();
     notesStore.setTags(tags as TagType[]);

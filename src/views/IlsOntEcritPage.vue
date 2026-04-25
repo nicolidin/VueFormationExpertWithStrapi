@@ -1,6 +1,6 @@
 <template>
   <Layout>
-    <div v-if="loading" class="ils-ont-ecrit">
+    <div v-if="isLoading" class="ils-ont-ecrit">
       <p>Chargement…</p>
     </div>
     <div v-else class="ils-ont-ecrit">
@@ -16,7 +16,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { Layout, ListNote } from 'vue-lib-exo-corrected';
+import type { NoteDisplay } from '@vueLibExo/types/display.ts'
+import Layout from '@vueLibExo/components/Organisms/Layout/Layout.vue'
+import ListNote from '@vueLibExo/components/Molecules/ListNote/ListNote.vue'
 import { fetchCommunityPinnedNotesApi } from '@/api/strapi/community-pinned-notes';
 import { fetchTagsApi } from '@/api/strapi/tags';
 import { useFetch } from '@/composables/useFetch';
@@ -38,8 +40,8 @@ const mappedNotes = computed(() => {
   return getNotesWithTags(list, tags.value);
 });
 
-function goToNote(note: { id: string }) {
-  router.push(`/ils-ont-ecrit/${note.id}`);
+function goToNote(note: NoteDisplay) {
+  router.push(`/ils-ont-ecrit/${String(note.id)}`);
 }
 </script>
 

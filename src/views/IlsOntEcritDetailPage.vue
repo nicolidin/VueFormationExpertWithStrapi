@@ -19,7 +19,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { Layout, NoteCard } from 'vue-lib-exo-corrected';
+import Layout from '@vueLibExo/components/Organisms/Layout/Layout.vue'
+import NoteCard from '@vueLibExo/components/Molecules/NoteCard/NoteCard.vue'
 import { fetchCommunityPinnedNoteApi } from '@/api/strapi/community-pinned-notes';
 import { fetchTagsApi } from '@/api/strapi/tags';
 import { useFetch } from '@/composables/useFetch';

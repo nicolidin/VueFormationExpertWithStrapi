@@ -9,7 +9,7 @@
         @tag-create="handleTagCreate"
       />
     </template>
-    <div v-if="loading" class="notes-page">
+    <div v-if="isLoading" class="notes-page">
       <p>Chargement…</p>
     </div>
     <div v-else class="notes-page">
@@ -35,7 +35,11 @@
 import { computed, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRouter } from 'vue-router';
-import { Layout, ListNote, NoteCreation, SidebarTags } from 'vue-lib-exo-corrected';
+import type { NoteDisplay } from '@vueLibExo/types/display.ts'
+import Layout from '@vueLibExo/components/Organisms/Layout/Layout.vue'
+import ListNote from '@vueLibExo/components/Molecules/ListNote/ListNote.vue'
+import NoteCreation from '@vueLibExo/components/Molecules/NoteCreation/NoteCreation.vue'
+import SidebarTags from '@vueLibExo/components/Molecules/SidebarTags/SidebarTags.vue'
 import { fetchNotesApi, postNoteApi } from '@/api/strapi/notes';
 import { fetchTagsApi, postTagApi } from '@/api/strapi/tags';
 import { useNotesStore } from '@/stores/notes';
@@ -100,8 +104,8 @@ async function handleCreateNote(noteData: {
   }
 }
 
-function handleNoteClick(note: { id: string }) {
-  router.push(`/notes/${note.id}`);
+function handleNoteClick(note: NoteDisplay) {
+  router.push(`/notes/${String(note.id)}`);
 }
 
 function handleTagClick(tag: { libelleName: string; isSelected: boolean }) {

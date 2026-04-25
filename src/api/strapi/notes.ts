@@ -29,7 +29,7 @@ export async function fetchNoteApi(id: string): Promise<NoteType> {
  * API métier côté front : payload "front" (tagIds) → formatage titre + payload Strapi → POST.
  */
 export async function postNoteApi(
-  payload: NoteType
+  payload: Pick<NoteType, 'contentMd' | 'tagIds'> & { title?: string },
 ): Promise<NoteType> {
   const { data: res } = await axiosClient.post<{ data: StrapiNoteReadDTO }>(
     '/api/notes',
@@ -44,7 +44,7 @@ export async function postNoteApi(
  */
 export async function updateNoteApi(
   id: string,
-  payload: NoteType,
+  payload: Pick<NoteType, 'contentMd' | 'tagIds'>,
 ): Promise<NoteType> {
   const { data: res } = await axiosClient.put<{ data: StrapiNoteReadDTO }>(
     `/api/notes/${id}`,

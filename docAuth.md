@@ -843,7 +843,7 @@ router.beforeEach(async (to, from, next) => {
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
-import { LoginForm } from 'vue-lib-exo-corrected';
+import LoginForm from '@vueLibExo/components/Molecules/LoginForm/LoginForm.vue';
 
 // ✅ Toute la logique est ici
 const router = useRouter();

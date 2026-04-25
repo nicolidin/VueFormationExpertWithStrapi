@@ -13,7 +13,7 @@
 
 import { ref } from 'vue'
 import {useCounterStore} from "../stores/counter.ts";
-// import {ArticlePreview} from "vue-lib-exo-corrected"; // Component not available in vue-lib-exo-corrected
+// import ArticlePreview from '@vueLibExo/...' // Composant non exposé
 
 defineProps<{ msg: string }>()
 const counterStore = useCounterStore();

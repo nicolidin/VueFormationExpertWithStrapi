@@ -6,15 +6,24 @@
       <RouterLink to="/notes" class="home__link">Mes notes</RouterLink>
       <RouterLink to="/ils-ont-ecrit" class="home__link">Ils ont écrit</RouterLink>
       <RouterLink to="/articles" class="home__link">Articles</RouterLink>
-      <NoteCard :note="{ contentMd: 'testttt' }" />
-      <NewNoteCard :note="{ contentMd: 'testttt' }" />
+      <NoteCard :note="demoNote" />
+      <NewNoteCard :note="demoNote" />
     </nav>
     </div>
   </Layout>
 </template>
 
 <script setup lang="ts">
-import { Layout, NoteCard, NewNoteCard, } from 'vue-lib-exo-corrected';
+import type { NoteDisplay } from '@vueLibExo/types/display.ts'
+import Layout from '@vueLibExo/components/Organisms/Layout/Layout.vue'
+import NoteCard from '@vueLibExo/components/Molecules/NoteCard/NoteCard.vue'
+import NewNoteCard from '@vueLibExo/components/Molecules/NoteCard/NewNoteCard.vue'
+
+const demoNote: NoteDisplay = {
+  id: 'demo',
+  contentMd: 'testttt',
+  createdAt: new Date().toISOString(),
+}
 </script>
 
 <style scoped lang="scss">

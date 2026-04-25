@@ -1,3 +1,2 @@
-/* this is for importing building style from vue-lib-exo-corrected, meaning components styles !
-for importing scss variable it is inside vue-lib-exo-corrected.scss in vite.config.ts file
-*/
+/* Styles des composants : import Vuetify + kit via main.ts → @vueLibExo/style.css
+   Variables SCSS : vite.config.ts → additionalData (vue-lib-exo-corrected.scss du submodule) */

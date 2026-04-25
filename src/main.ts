@@ -3,10 +3,11 @@ import { createApp } from 'vue'
 // console.log("import.meta.env.PROD", import.meta?.env?.PROD)
 
 console.log("MODE: ", import.meta.env.MODE)
-import 'vue-lib-exo-corrected/style.css' // Import statique (synchrone)
+import '@vueLibExo/style.css'
 
 import App from './App.vue'
-import {createLidinAppKit, DEFAULT_VUETIFY_CONFIG} from "vue-lib-exo-corrected";
+import { createLidinAppKit } from '@vueLibExo/lidinAppKitConfig/createLidinAppKit.ts'
+import { DEFAULT_VUETIFY_CONFIG } from '@vueLibExo/lidinAppKitConfig/vuetifyConfig/defaultVuetifyConfig.ts'
 import router from "./router";
 import {createPinia} from "pinia";
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'

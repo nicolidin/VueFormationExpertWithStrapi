@@ -15,7 +15,10 @@ export async function fetchTagsApi(): Promise<TagType[]> {
   return Array.isArray(list) ? list.map(fromStrapiTag) : [];
 }
 
-export async function postTagApi(body: TagType): Promise<TagType> {
+export async function postTagApi(body: {
+  title: string;
+  color?: string;
+}): Promise<TagType> {
   const { data: res } = await axiosClient.post<{ data: StrapiTagReadDTO }>(
     '/api/tags',
     toStrapiTag(body),

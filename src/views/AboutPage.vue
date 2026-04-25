@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { Layout } from 'vue-lib-exo-corrected';
+import Layout from '@vueLibExo/components/Organisms/Layout/Layout.vue'
 </script>
 
 <style scoped lang="scss">
